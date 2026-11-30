@@ -34,7 +34,7 @@
    "screenshots": [],
    "pkg": "com.nightcase.game",
    "launch": "nightcase://play",
-   "detectFrom": 27
+   "detectFrom": 26
   }
  ]
 }
