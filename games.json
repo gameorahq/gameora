@@ -1,4 +1,4 @@
-8{
+{
  "schema": 1,
  "store": {
   "latestVersionCode": 4,
@@ -21,16 +21,16 @@
    },
    "category": "adventure",
    "versionName": "0.7.9",
-   "versionCode": 27,
+   "versionCode": 26,
    "sizeBytes": 9630356,
    "priceEgp": 0,
    "icon": "nightcase-icon.png",
    "cover": "nightcase-cover.jpg",
-   "apkUrl": "NightCase_v0.8.0_Public.apk",
-   "sha256": "a4d1f4efbe1cb9fcf21cd3169edec80d4b02f169f8d405a21600751ace9e168e",
+   "apkUrl": "NightCase_v0.7.9_Public.apk",
+   "sha256": "5c413249b50c55493d7771893757f216697de98d28d25a694f55dbe710fff400",
    "encrypted": false,
    "featured": true,
-   "changelog": "v0.7.9: يفتح من المتجر بزرار تشغيل",
+   "changelog": "v0.7.9",
    "screenshots": [],
    "pkg": "com.nightcase.game",
    "launch": "nightcase://play"
