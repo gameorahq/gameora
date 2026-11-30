@@ -150,7 +150,7 @@ const t=k=>T[S.lang][k]||k;
 const L=o=>typeof o==='string'?o:(o&&(o[S.lang]||o.en||o.ar))||'';
 const toast=m=>{const e=$('#toast');e.textContent=m;e.className='o';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',2600)};
 /* ===== demo catalog (used only if games.json is missing) ===== */
-const DEMO={"schema": 1, "store": {"latestVersionCode": 1}, "games": [{"id": "nightcase", "title": {"ar": "قضية منتصف الليل", "en": "NightCase"}, "description": {"ar": "حقّق في قضية غامضة بالليل: فتّش، اسأل المارة، واقبض على الجاني.", "en": "Investigate a mystery by night: search, question passersby, catch the culprit."}, "category": "adventure", "versionName": "0.7.9", "versionCode": 26, "sizeBytes": 9630356, "priceEgp": 0, "icon": "img/nightcase-icon.png", "cover": "img/nightcase-cover.jpg", "apkUrl": "NightCase_v0_7_9_Public.apk", "sha256": "5c413249b50c55493d7771893757f216697de98d28d25a694f55dbe710fff400", "encrypted": false, "featured": true, "changelog": "v0.7.9", "screenshots": []}]};
+const DEMO={"schema": 1, "store": {"latestVersionCode": 1}, "games": [{"id": "nightcase", "title": {"ar": "قضية منتصف الليل", "en": "NightCase"}, "description": {"ar": "حقّق في قضية غامضة بالليل: فتّش، اسأل المارة، واقبض على الجاني.", "en": "Investigate a mystery by night: search, question passersby, catch the culprit."}, "category": "adventure", "versionName": "0.7.9", "versionCode": 26, "sizeBytes": 9630356, "priceEgp": 0, "icon": "nightcase-icon.png", "cover": "nightcase-cover.jpg", "apkUrl": "NightCase_v0.7.9_Public.apk", "sha256": "5c413249b50c55493d7771893757f216697de98d28d25a694f55dbe710fff400", "encrypted": false, "featured": true, "changelog": "v0.7.9", "screenshots": []}]};
 /* ===== catalog ===== */
 async function verify(c){
   if(!CFG.edPub)return;
