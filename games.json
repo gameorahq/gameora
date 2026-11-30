@@ -1,4 +1,4 @@
-{
+8{
  "schema": 1,
  "store": {
   "latestVersionCode": 4,
@@ -30,7 +30,7 @@
    "sha256": "a4d1f4efbe1cb9fcf21cd3169edec80d4b02f169f8d405a21600751ace9e168e",
    "encrypted": false,
    "featured": true,
-   "changelog": "v0.8.0: يفتح من المتجر بزرار تشغيل",
+   "changelog": "v0.7.9: يفتح من المتجر بزرار تشغيل",
    "screenshots": [],
    "pkg": "com.nightcase.game",
    "launch": "nightcase://play"
