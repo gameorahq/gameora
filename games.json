@@ -1,11 +1,11 @@
 {
  "schema": 1,
  "store": {
-  "latestVersionCode": 3,
-  "versionName": "1.2",
+  "latestVersionCode": 4,
+  "versionName": "1.3",
   "notes": {
-   "ar": "إشعارات فورية للألعاب الجديدة والتحديثات، تحديث تلقائي للكتالوج، ودعم الرجوع لإصدار أقدم.",
-   "en": "Instant notifications for new games and updates, live catalog refresh, and rollback support."
+   "ar": "تشغيل اللعبة من المتجر، كشف التثبيت والمسح تلقائياً، وإصلاحات حالة التحديث.",
+   "en": "Play from the store, automatic install/uninstall detection, and update-state fixes."
   }
  },
  "games": [
@@ -20,17 +20,17 @@
     "en": "Investigate a mystery by night: search, question passersby, catch the culprit."
    },
    "category": "adventure",
-   "versionName": "0.7.9",
-   "versionCode": 26,
+   "versionName": "0.8.0",
+   "versionCode": 27,
    "sizeBytes": 9630356,
    "priceEgp": 0,
    "icon": "nightcase-icon.png",
    "cover": "nightcase-cover.jpg",
-   "apkUrl": "NightCase_v0.7.9_Public.apk",
-   "sha256": "5c413249b50c55493d7771893757f216697de98d28d25a694f55dbe710fff400",
+   "apkUrl": "NightCase_v0.8.0_Public.apk",
+   "sha256": "a4d1f4efbe1cb9fcf21cd3169edec80d4b02f169f8d405a21600751ace9e168e",
    "encrypted": false,
    "featured": true,
-   "changelog": "v0.7.9",
+   "changelog": "v0.8.0: يفتح من المتجر بزرار تشغيل",
    "screenshots": [],
    "pkg": "com.nightcase.game",
    "launch": "nightcase://play"

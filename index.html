@@ -158,7 +158,7 @@ nav i{position:relative}
 <script>
 'use strict';
 /* ===== CONFIG ===== */
-const CFG={wa:'201033214039',vc:'01033214039',catalog:'games.json',appVer:3,poll:5000,vapid:'',pushApi:'',
+const CFG={wa:'201033214039',vc:'01033214039',catalog:'games.json',appVer:4,poll:5000,vapid:'',pushApi:'',
   // Base64 RAW Ed25519 public key (32 bytes). Empty = signature check OFF (dev mode). Fill it before going live.
   edPub:''};
 /* ===== i18n ===== */
@@ -194,7 +194,7 @@ const t=k=>T[S.lang][k]||k;
 const L=o=>typeof o==='string'?o:(o&&(o[S.lang]||o.en||o.ar))||'';
 const toast=m=>{const e=$('#toast');e.textContent=m;e.className='o';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',2600)};
 /* ===== demo catalog (used only if games.json is missing) ===== */
-const DEMO={"schema": 1, "store": {"latestVersionCode": 2, "versionName": "1.1", "notes": {"ar": "إشعارات الألعاب والتحديثات ومركز إشعارات جديد.", "en": "Game and update notifications, plus a new notification center."}}, "games": [{"id": "nightcase", "title": {"ar": "قضية منتصف الليل", "en": "NightCase"}, "description": {"ar": "حقّق في قضية غامضة بالليل: فتّش، اسأل المارة، واقبض على الجاني.", "en": "Investigate a mystery by night: search, question passersby, catch the culprit."}, "category": "adventure", "versionName": "0.8.0", "versionCode": 27, "sizeBytes": 9630356, "priceEgp": 0, "icon": "nightcase-icon.png", "cover": "nightcase-cover.jpg", "apkUrl": "NightCase_v0.8.0_Public.apk", "sha256": "a4d1f4efbe1cb9fcf21cd3169edec80d4b02f169f8d405a21600751ace9e168e", "encrypted": false, "featured": true, "changelog": "v0.8.0: يفتح من المتجر بزرار تشغيل", "screenshots": [], "pkg": "com.nightcase.game", "launch": "nightcase://play"}]};
+const DEMO={"schema": 1, "store": {"latestVersionCode": 4, "versionName": "1.3", "notes": {"ar": "تشغيل اللعبة من المتجر، كشف التثبيت والمسح تلقائياً، وإصلاحات حالة التحديث.", "en": "Play from the store, automatic install/uninstall detection, and update-state fixes."}}, "games": [{"id": "nightcase", "title": {"ar": "قضية منتصف الليل", "en": "NightCase"}, "description": {"ar": "حقّق في قضية غامضة بالليل: فتّش، اسأل المارة، واقبض على الجاني.", "en": "Investigate a mystery by night: search, question passersby, catch the culprit."}, "category": "adventure", "versionName": "0.8.0", "versionCode": 27, "sizeBytes": 9630356, "priceEgp": 0, "icon": "nightcase-icon.png", "cover": "nightcase-cover.jpg", "apkUrl": "NightCase_v0.8.0_Public.apk", "sha256": "a4d1f4efbe1cb9fcf21cd3169edec80d4b02f169f8d405a21600751ace9e168e", "encrypted": false, "featured": true, "changelog": "v0.8.0: يفتح من المتجر بزرار تشغيل", "screenshots": [], "pkg": "com.nightcase.game", "launch": "nightcase://play"}]};
 /* ===== catalog ===== */
 async function verify(c){
   if(!CFG.edPub)return;
@@ -236,6 +236,7 @@ async function redeem(raw){
   catch{throw 'bad'}
 }
 /* ===== download (+ streaming AES-GCM chunk decrypt, 1 MB frames: nonce12 | ct | tag16) ===== */
+const mark=g=>{const l=LIB[g.id]||{};LIB[g.id]={...l,vc:g.versionCode,vn:g.versionName,ins:1,at:Date.now(),ov:l.vc&&l.ins!==0?(l.vc!==g.versionCode?{vc:l.vc,vn:l.vn}:l.ov):undefined};LS.s('gm.lib',LIB)};
 let ctl=null;
 async function download(g){
   ctl=new AbortController();S.dl={id:g.id,p:0,m:t('dling')};paint();
@@ -245,7 +246,7 @@ async function download(g){
     catch(e){if(e.name==='AbortError')throw e;
       if(!g.encrypted&&g.apkUrl&&navigator.onLine!==false){   /* fetch blocked (e.g. APK on another domain): let the browser download it directly, and still record the state */
         const a=document.createElement('a');a.href=g.apkUrl;a.download=g.id+'-'+g.versionName+'.apk';document.body.append(a);a.click();a.remove();
-        LIB[g.id]={...LIB[g.id],vc:g.versionCode,vn:g.versionName,ins:1,at:Date.now()};LS.s('gm.lib',LIB);S.dl=null;toast(t('inst'));render();return}
+        mark(g);S.dl=null;toast(t('inst'));render();return}
       throw 'fail'}
     if(!r.ok)throw 'fail';
     const tot=+r.headers.get('content-length')||(g.encrypted?g.sizeBytes*1.0161:g.sizeBytes),rd=r.body.getReader(),FR=12+1048576+16,parts=[];
@@ -261,13 +262,13 @@ async function download(g){
     if(g.sha256&&hex(await sha(await blob.arrayBuffer()))!==g.sha256.toLowerCase())throw 'hash';
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=g.id+'-'+g.versionName+'.apk';document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-    LIB[g.id]={...LIB[g.id],vc:g.versionCode,vn:g.versionName,ins:1,at:Date.now()};LS.s('gm.lib',LIB);S.dl=null;toast(t('inst'));render();
+    mark(g);S.dl=null;toast(t('inst'));render();
   }catch(e){S.dl=null;if(e.name!=='AbortError')toast(t(e==='nokey'||e==='hash'?e:'fail'));render()}
 }
 let NB=0,polling=0,sigC='';
 /* ===== notifications: in-app center + system notifications (service worker) ===== */
 function mirror(){try{caches.open('gameora-state').then(c=>c.put('/_s/page',new Response(JSON.stringify({lang:S.lang,appVer:CFG.appVer,known:LS.g('gm.known',[]),lib:Object.fromEntries(Object.entries(LIB).map(([k,v])=>[k,{vc:v.vc,ins:v.ins}]))}),{headers:{'content-type':'application/json'}})))}catch{}}
-const unread=()=>NT.filter(n=>!n.r).length,lv=()=>S.data&&S.data.store&&S.data.store.latestVersionCode||0,needUpd=()=>!S.demo&&lv()>0&&lv()!==CFG.appVer,mustUpd=()=>needUpd()&&(S.data.store.minVersionCode||0)>CFG.appVer,gst=g=>{const l=LIB[g.id];return l&&l.vc&&l.ins!==0?(l.vc<g.versionCode?(g.rollback?'rb':'upd'):l.vc>g.versionCode?'rb':'ok'):''},gp=g=>({id:g.id,title:g.title,description:g.description,icon:g.icon,cover:g.cover,versionName:g.versionName,versionCode:g.versionCode});
+const unread=()=>NT.filter(n=>!n.r).length,lv=()=>S.data&&S.data.store&&S.data.store.latestVersionCode||0,needUpd=()=>!S.demo&&lv()>0&&lv()!==CFG.appVer,mustUpd=()=>needUpd()&&(S.data.store.minVersionCode||0)>CFG.appVer,gst=g=>{const l=LIB[g.id];return l&&l.vc&&l.ins!==0?(S.demo?'ok':l.vc<g.versionCode?(g.rollback?'rb':'upd'):l.vc>g.versionCode?'rb':'ok'):''},gp=g=>({id:g.id,title:g.title,description:g.description,icon:g.icon,cover:g.cover,versionName:g.versionName,versionCode:g.versionCode});
 function ntPush(o){const n={i:Date.now()+Math.random(),ts:Date.now(),r:0,...o};NT=[n,...NT].slice(0,50);LS.s('gm.nt',NT);return n}
 function scan(){
   if(S.demo||!S.data)return;const gs=games(),k=LS.g('gm.known',null),cv=LS.g('gm.cv',null),fresh=[],sys=[],add=(o,it)=>{fresh.push(ntPush(o));sys.push(it)};
@@ -317,7 +318,7 @@ async function updateApp(){S.updB=1;render();
 function chkGo(){const h=location.hash,m=h.match(/^#game-(.+)$/);if(m)S.sel=decodeURIComponent(m[1]);else if(h==='#nt')S.tab='nt';else if(h==='#app-update')S.upd=1;else return;history.replaceState(null,'',location.pathname+location.search)}
 /* ===== launch installed game (custom-scheme deep link; fallback = back to the store with #missing-<id>) ===== */
 async function play(g){
-  await checkInstalled(1);if(!gst(g)){S.sel=g.id;render();toast(t('gone'));return}
+  await Promise.race([checkInstalled(1),new Promise(r=>setTimeout(r,1500))]);if(!gst(g)){S.sel=g.id;render();toast(t('gone'));return}
   const m=String(g.launch||'').match(/^([a-z][a-z0-9+.-]*):\/\/(.*)$/i);if(!m||!g.pkg)return download(g);
   const fb=encodeURIComponent(location.origin+location.pathname+'#missing-'+g.id);
   location.href=`intent://${m[2]}#Intent;scheme=${m[1]};package=${g.pkg};S.browser_fallback_url=${fb};end`;
@@ -333,8 +334,8 @@ const price=g=>g.priceEgp>0?`<span class="pr">${g.priceEgp} ${t('egp')}</span>`:
 function act(g){const l=LIB[g.id]||{};
   if(g.priceEgp>0&&!l.act)return{k:'buy',l:`${t('buy')} · ${g.priceEgp} ${t('egp')}`,c:'h'};
   const ins=l.vc&&l.ins!==0;
-  if(ins&&l.vc<g.versionCode)return g.rollback?{k:'dl',l:`${t('rb')} ${g.versionName}`,c:'h'}:{k:'dl',l:t('upd'),c:'g'};
-  if(ins&&l.vc>g.versionCode)return{k:'dl',l:`${t('rb')} ${g.versionName}`,c:'h',rb:1};
+  if(ins&&!S.demo&&l.vc<g.versionCode)return g.rollback?{k:'dl',l:`${t('rb')} ${g.versionName}`,c:'h'}:{k:'dl',l:t('upd'),c:'g'};
+  if(ins&&!S.demo&&l.vc>g.versionCode)return{k:'dl',l:`${t('rb')} ${g.versionName}`,c:'h',rb:1};
   if(ins&&g.pkg&&g.launch)return{k:'play',l:t('play'),c:'g'};
   if(ins)return{k:'dl',l:t('again'),c:'s'};
   return{k:'dl',l:t('get'),c:''}}
@@ -383,7 +384,7 @@ function render(keep){
   const r=document.documentElement,dk=S.theme==='dark'||(S.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
   S.perm=window.Notification?Notification.permission:'denied';r.lang=S.lang;r.dir=S.lang==='ar'?'rtl':'ltr';r.dataset.t=dk?'dark':'light';
   if(!keep){S.pend=0;$('#v').innerHTML=({home:homeV,lib:libV,act:actV,set:setV,nt:ntV})[S.tab]()}
-  const up=games().filter(g=>LIB[g.id]&&LIB[g.id].vc&&LIB[g.id].ins!==0&&LIB[g.id].vc!==g.versionCode).length;$('#nav').innerHTML=['home','lib','act','set'].map(k=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-id="${k}" aria-label="${t(k)}"><i>${IC[k]}${k==='lib'&&up?`<em class="bd">${up}</em>`:''}</i>${t(k)}</button>`).join('');
+  const up=games().filter(g=>LIB[g.id]&&LIB[g.id].vc&&LIB[g.id].ins!==0&&!S.demo&&LIB[g.id].vc!==g.versionCode).length;$('#nav').innerHTML=['home','lib','act','set'].map(k=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-id="${k}" aria-label="${t(k)}"><i>${IC[k]}${k==='lib'&&up?`<em class="bd">${up}</em>`:''}</i>${t(k)}</button>`).join('');
   $('.bell').innerHTML=IC.bell+(unread()?`<em class="bd">${unread()}</em>`:'');$('#cp').innerHTML=`<div class="cr"><img src="icon-192.png" alt="" width="28" height="28"><b>Gameora</b></div><div>© 2026 <b>Abdo Mohamed Atia</b></div><div>${t('rights')}</div>`;
   const g=games().find(x=>x.id===S.sel),u=S.upd&&needUpd(),sh=$('#sheet');$('#sheetbg').style.display=g||u?'block':'none';sh.classList.toggle('o',!!(g||u));sh.classList.toggle('ud',!!u);
   if(u)sh.innerHTML=updH();else if(g)paint();
@@ -391,18 +392,27 @@ function render(keep){
 /* ===== installed-state sync: when the game is uninstalled, flip Play -> Install without opening it.
    Uses Chrome getInstalledRelatedApps (needs related_applications in manifest.webmanifest + asset_statements in the game APK).
    Safe by design: a game is only marked "not installed" after this device has confirmed it at least once through the API. ===== */
-let chk=0,lastChk=0;const detTxt=()=>{const d=S.det;return d?'install-detect: api='+(d.api?'yes':'no')+(d.api?' | listed=['+(d.cov||[]).join(',')+'] | found=['+(d.got||[]).join(',')+']':''):'install-detect: …'};
-async function checkInstalled(force){
+let chkP=null,lastChk=0;const detTxt=()=>{const d=S.det;return d?'install-detect: api='+(d.api?'yes':'no')+(d.api?' | listed=['+(d.cov||[]).join(',')+'] | found=['+(d.got||[]).join(',')+']':''):'install-detect: …'};
+function checkInstalled(force){
+  if(chkP)return chkP;
+  if(!force&&Date.now()-lastChk<3000)return Promise.resolve();
+  lastChk=Date.now();return chkP=chkRun().catch(()=>{}).finally(()=>{chkP=null})}
+async function chkRun(){
   if(!S.data||S.demo)return;if(!navigator.getInstalledRelatedApps){S.det={api:0};return}
-  if(chk||(!force&&Date.now()-lastChk<3000))return;chk=1;lastChk=Date.now();
-  try{const man=await(await fetch('manifest.webmanifest',{cache:'no-store'})).json(),cov=new Set((man.related_applications||[]).filter(a=>a.platform==='play').map(a=>a.id));
-    S.det={api:1,cov:[...cov],got:[]};if(cov.size){const got=new Set((await navigator.getInstalledRelatedApps()).map(a=>a.id)),ok=LS.g('gm.api',{});let ch=0;S.det.got=[...got];
-      games().forEach(g=>{const l=LIB[g.id];if(!g.pkg||!cov.has(g.pkg)||!l||!l.vc)return;
-        if(got.has(g.pkg)){if(!ok[g.pkg]){ok[g.pkg]=1;LS.s('gm.api',ok)}if(l.ins===0){l.ins=1;ch=1}}
-        else if(ok[g.pkg]&&l.ins!==0&&Date.now()-(l.at||0)>6e4){l.ins=0;ch=1}});
-      if(ch){LS.s('gm.lib',LIB);soft()}}}
-  catch{}
-  chk=0}
+  const man=await(await fetch('manifest.webmanifest',{cache:'no-store'})).json(),cov=new Set((man.related_applications||[]).filter(a=>a.platform==='play').map(a=>a.id));
+  S.det={api:1,cov:[...cov],got:[]};if(!cov.size)return;
+  const apps=await navigator.getInstalledRelatedApps(),got=new Set(apps.map(a=>a.id)),ver=Object.fromEntries(apps.map(a=>[a.id,String(a.version||'')])),ok=LS.g('gm.api',{});let ch=0;S.det.got=[...got];
+  games().forEach(g=>{if(!g.pkg||!cov.has(g.pkg))return;const l=LIB[g.id];
+    if(got.has(g.pkg)){
+      if(!ok[g.pkg]){ok[g.pkg]=1;LS.s('gm.api',ok)}
+      const v=ver[g.pkg],cur=!v||v===String(g.versionName)||v===String(g.versionCode);
+      if(!l||!l.vc||l.ins===0){   /* on the device but the store has no live record (site data cleared / installed outside the store) */
+        LIB[g.id]={...l,vc:cur?g.versionCode:(+v>0&&+v<g.versionCode?+v:g.versionCode-1),vn:cur?g.versionName:v,ins:1,at:0};ch=1}
+      else if(v){   /* the device reports its version: trust it over what was recorded when the download finished */
+        if(cur&&l.vc!==g.versionCode){l.vc=g.versionCode;l.vn=g.versionName;ch=1}
+        else if(!cur&&l.ov&&(v===String(l.ov.vn)||v===String(l.ov.vc))&&l.vc!==l.ov.vc&&Date.now()-(l.at||0)>6e4){l.vc=l.ov.vc;l.vn=l.ov.vn;ch=1}}}
+    else if(l&&l.vc&&ok[g.pkg]&&l.ins!==0&&Date.now()-(l.at||0)>6e4){l.ins=0;ch=1}});
+  if(ch){LS.s('gm.lib',LIB);soft()}}
 /* ===== live updates: poll the catalog every few seconds, apply changes in place (no reload) ===== */
 const typing=()=>/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'');
 function soft(){if(typing()||S.tab==='act'){S.pend=1;render(1)}else render()}
@@ -451,6 +461,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__ip=e});
 matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>S.theme==='auto'&&render());
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type==='open'){if(d.id)S.sel=d.id;else S.upd=1;render()}});
+addEventListener('hashchange',()=>{chkGo();chkHash();soft()});
 chkGo();chkHash();device().catch(()=>{});if(S.perm==='granted'&&nsup()){syncReg();swReady().then(r=>r&&subPush(r))}load();loop();
 </script>
 </body>
