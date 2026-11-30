@@ -241,8 +241,13 @@ async function download(g){
   ctl=new AbortController();S.dl={id:g.id,p:0,m:t('dling')};paint();
   try{
     let kg=null;if(g.encrypted){kg=await idb('get','k:'+g.id);if(!kg)throw 'nokey'}
-    let r;try{r=await fetch(g.apkUrl,{signal:ctl.signal});if(!r.ok)throw 0}
-    catch(e){if(e.name==='AbortError')throw e;if(!g.encrypted&&g.apkUrl){S.dl=null;paint();location.href=g.apkUrl;return}throw 'fail'}
+    let r;try{r=await fetch(g.apkUrl,{signal:ctl.signal})}
+    catch(e){if(e.name==='AbortError')throw e;
+      if(!g.encrypted&&g.apkUrl&&navigator.onLine!==false){   /* fetch blocked (e.g. APK on another domain): let the browser download it directly, and still record the state */
+        const a=document.createElement('a');a.href=g.apkUrl;a.download=g.id+'-'+g.versionName+'.apk';document.body.append(a);a.click();a.remove();
+        LIB[g.id]={...LIB[g.id],vc:g.versionCode,vn:g.versionName,ins:1,at:Date.now()};LS.s('gm.lib',LIB);S.dl=null;toast(t('inst'));render();return}
+      throw 'fail'}
+    if(!r.ok)throw 'fail';
     const tot=+r.headers.get('content-length')||(g.encrypted?g.sizeBytes*1.0161:g.sizeBytes),rd=r.body.getReader(),FR=12+1048576+16,parts=[];
     let buf=new Uint8Array(0),got=0;
     const frame=async f=>parts.push(new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:f.slice(0,12)},kg,f.slice(12))));
