@@ -32,8 +32,7 @@
    "featured": true,
    "changelog": "v0.7.9",
    "screenshots": [],
-   "pkg": "com.nightcase.game",
-   "launch": "nightcase://play"
+   "pkg": "com.nightcase.game"
   }
  ]
 }
