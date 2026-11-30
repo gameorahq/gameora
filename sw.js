@@ -1,4 +1,4 @@
-const V='gameora-v11',ST='gameora-state',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','badge-96.png'];
+const V='gameora-v12',ST='gameora-state',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','badge-96.png'];
 const rj=async k=>{try{const r=await(await caches.open(ST)).match(k);return r?r.json():null}catch{return null}};
 const wj=async(k,v)=>(await caches.open(ST)).put(k,new Response(JSON.stringify(v),{headers:{'content-type':'application/json'}}));
 const put=(q,r)=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(q,c))}return r};
