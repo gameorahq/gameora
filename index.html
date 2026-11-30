@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d1020">
 <meta name="description" content="Gameora – متجر ألعاب أندرويد">
+<meta name="author" content="Abdo Mohamed Atia"><meta name="copyright" content="© 2026 Abdo Mohamed Atia">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -47,7 +48,8 @@ h2.sec{font-size:22px;font-weight:800;margin:0 0 14px}
 .bn{flex:0 0 100%;scroll-snap-align:start;position:relative;overflow:hidden;border-radius:28px;min-height:280px;color:#fff;cursor:pointer;display:flex;border:1px solid var(--bd)}
 :root{--gd:to left}:root[dir=ltr]{--gd:to right}
 .bn::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(var(--gd),rgba(6,8,18,.9) 10%,rgba(6,8,18,.55) 55%,rgba(6,8,18,0))}
-.bi{position:absolute;inset:0}.bi img{width:100%;height:100%;object-fit:cover}
+.bi{position:absolute;inset:0}.bi .cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ico{position:relative;overflow:hidden}.ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bi .hi{position:absolute;inset-inline-end:24px;top:50%;translate:0 -50%;width:130px;height:130px;font-size:56px;border-radius:30px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .bt{position:relative;z-index:2;width:66%;padding:26px 24px;display:flex;flex-direction:column;justify-content:center;gap:10px;align-items:flex-start}
 .bt b{font-size:30px;line-height:1.15}.bt .d{font-size:16px;opacity:.92}
@@ -104,31 +106,46 @@ textarea{width:100%;min-height:130px;border-radius:16px;border:1px solid var(--b
 .st small{display:block;color:var(--mu);font-size:13px}.st b{font-size:17px}
 nav i{position:relative}
 .bd{position:absolute;top:-2px;inset-inline-end:6px;min-width:20px;height:20px;border-radius:99px;background:var(--hi);color:var(--oh);font:700 12px/20px system-ui;font-style:normal;text-align:center;padding:0 6px}
+.card .pr.in{background:linear-gradient(135deg,#12a566,#0b7a4b)}.card .pr.up{background:linear-gradient(135deg,#f08a24,#c2570c)}
+.bell{margin-inline-start:auto;position:relative;width:52px;height:52px;border-radius:16px;background:var(--s2);display:grid;place-items:center}.bell svg{width:26px;height:26px}.bell .bd{top:2px;inset-inline-end:2px}
+.nl{display:flex;flex-direction:column;gap:12px}
+.nc{display:flex;align-items:center;gap:14px;padding:14px;border-radius:22px;background:var(--sf);border:1px solid var(--bd);cursor:pointer}
+.nc.un{border-color:color-mix(in srgb,var(--ac) 55%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 12%,transparent)}
+.nc .ico.sm{width:60px;height:60px;border-radius:18px;font-size:26px}
+.nk{font-size:13px;font-weight:700;color:var(--ac)}.nc.upd .nk{color:var(--hi)}.nc.app .nk{color:var(--ok)}
+.nc .ci b{white-space:normal;font-size:17px}.nc .pr{padding:8px 16px;font-size:14px}
+.pc{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:24px;margin-bottom:18px;background:linear-gradient(135deg,color-mix(in srgb,#6b4df0 30%,var(--sf)),var(--sf));border:1px solid var(--bd)}.pc .eic{margin:0;flex:none}
+#hu{position:fixed;inset-inline:16px;top:calc(env(safe-area-inset-top,0px) + 12px);max-width:560px;margin:auto;z-index:30;transform:translateY(-150%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}#hu.o{transform:none}
+#hu .nc{background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+#sheet.ud{text-align:center}#sheet.ud .eic{margin:6px auto 16px}#sheet.ud .logo{border-radius:20px}
+.pg.ind i{width:40%;animation:ind 1.1s infinite ease-in-out}@keyframes ind{0%{margin-inline-start:-40%}100%{margin-inline-start:100%}}
+.cp{text-align:center;color:var(--mu);font-size:14px;padding:30px 20px 10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><img class="logo" src="icon-192.png" alt="" width="48" height="48"><h1>Gameora</h1></header>
+<header><img class="logo" src="icon-192.png" alt="" width="48" height="48"><h1>Gameora</h1><button class="bell" data-a="tab" data-id="nt" aria-label="Notifications"></button></header>
 <main id="v"></main>
+<footer id="cp" class="cp"></footer>
 <nav id="nav"></nav>
 <div id="sheetbg" data-a="close"></div><div id="sheet" role="dialog" aria-modal="true"></div>
-<div id="toast" role="status" aria-live="polite"></div>
+<div id="hu"></div><div id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
 /* ===== CONFIG ===== */
-const CFG={wa:'201033214039',vc:'01033214039',catalog:'games.json',appVer:1,
+const CFG={wa:'201033214039',vc:'01033214039',catalog:'games.json',appVer:2,
   // Base64 RAW Ed25519 public key (32 bytes). Empty = signature check OFF (dev mode). Fill it before going live.
   edPub:''};
 /* ===== i18n ===== */
-const T={ar:{home:'الرئيسية',lib:'مكتبتي',act:'التفعيل',set:'الإعدادات',search:'ابحث عن لعبة…',all:'الكل',free:'مجاني',egp:'جنيه',get:'تحميل',buy:'شراء',upd:'تحديث',again:'تحميل تاني',actv:'تفعيل',dl:'تحميل اللعبة',size:'الحجم',ver:'الإصدار',chg:'الجديد',empty:'مفيش ألعاب هنا',emptyLib:'مكتبتك فاضية. نزّل لعبة وهتظهر هنا.',off:'أنت offline – بنعرض آخر نسخة محفوظة',err:'مش قادر أحمّل الكتالوج',sig:'توقيع الكتالوج غير صحيح. اتوقف التحميل للأمان.',retry:'حاول تاني',code:'كود التفعيل',paste:'الصق الكود هنا',go:'فعّل',devid:'معرّف جهازك',copy:'نسخ',copied:'اتنسخ',wa:'إرسال على واتساب',pay:'حوّل السعر على فودافون كاش',then:'وبعدها ابعت معرّف جهازك على واتساب وهيجيلك كود التفعيل.',bad:'الكود غلط أو مش بتاعك',chk:'الكود ناقص أو فيه حرف غلط',ok:'اتفعّلت! تقدر تحمّلها دلوقتي',nokey:'اللعبة محتاجة تفعيل الأول',hash:'الملف تالف (SHA-256 مش متطابق)',fail:'فشل التحميل. جرّب تاني',verify:'بنتحقق من الملف…',dling:'بنحمّل…',inst:'افتح الملف من التحميلات واضغط تثبيت',cancel:'إلغاء',lang:'اللغة',theme:'الثيم',dark:'داكن',light:'فاتح',auto:'تلقائي',about:'عن التطبيق',priv:'الخصوصية',privT:'مفيش تحليلات ولا تتبع ولا بيانات شخصية. مفاتيح التفعيل بتتخزن على جهازك بس.',chkU:'تحديث الكتالوج',storeU:'فيه إصدار جديد من المتجر',inApp:'تثبيت المتجر كتطبيق',demo:'نسخة تجريبية: ارفع games.json جنب الملف ده',desc:'الوصف',ids:'المعرّف',feat:'مميزة',sort:'ترتيب',sdef:'الافتراضي',ssize:'الأصغر حجمًا',sprice:'الأقل سعرًا',cat:'التصنيف',prot:'محمية',now:'تثبيت الآن',cats:{racing:'سباقات',strategy:'استراتيجية',arcade:'أركيد',adventure:'مغامرات',action:'أكشن',puzzle:'ألغاز',sports:'رياضة',rpg:'أدوار'}},
-en:{home:'Home',lib:'Library',act:'Activate',set:'Settings',search:'Search games…',all:'All',free:'Free',egp:'EGP',get:'Download',buy:'Buy',upd:'Update',again:'Download again',actv:'Activate',dl:'Download game',size:'Size',ver:'Version',chg:"What's new",empty:'No games here',emptyLib:'Your library is empty. Download a game and it shows up here.',off:'Offline – showing the last saved catalog',err:"Can't load the catalog",sig:'Catalog signature is invalid. Loading stopped for safety.',retry:'Retry',code:'Activation code',paste:'Paste the code here',go:'Activate',devid:'Your device ID',copy:'Copy',copied:'Copied',wa:'Send on WhatsApp',pay:'Send the price via Vodafone Cash',then:'Then send your device ID on WhatsApp to get your code.',bad:'Wrong code, or not for this device',chk:'Code is incomplete or has a typo',ok:'Activated! You can download it now',nokey:'Activate this game first',hash:'File is corrupted (SHA-256 mismatch)',fail:'Download failed. Try again',verify:'Verifying file…',dling:'Downloading…',inst:'Open the file from Downloads and tap Install',cancel:'Cancel',lang:'Language',theme:'Theme',dark:'Dark',light:'Light',auto:'Auto',about:'About',priv:'Privacy',privT:'No analytics, no tracking, no personal data. Activation keys stay on your device only.',chkU:'Refresh catalog',storeU:'A new store version is available',inApp:'Install store as app',demo:'Demo data: host games.json next to this file',desc:'Description',ids:'ID',feat:'Featured',sort:'Sort',sdef:'Default',ssize:'Smallest',sprice:'Lowest price',cat:'Category',prot:'Protected',now:'Install now',cats:{}}};
+const T={ar:{home:'الرئيسية',lib:'مكتبتي',act:'التفعيل',set:'الإعدادات',search:'ابحث عن لعبة…',all:'الكل',free:'مجاني',egp:'جنيه',get:'تثبيت',buy:'شراء',upd:'تحديث',again:'تحميل تاني',actv:'تفعيل',dl:'تحميل اللعبة',size:'الحجم',ver:'الإصدار',chg:'الجديد',empty:'مفيش ألعاب هنا',emptyLib:'مكتبتك فاضية. نزّل لعبة وهتظهر هنا.',off:'أنت offline – بنعرض آخر نسخة محفوظة',err:'مش قادر أحمّل الكتالوج',sig:'توقيع الكتالوج غير صحيح. اتوقف التحميل للأمان.',retry:'حاول تاني',code:'كود التفعيل',paste:'الصق الكود هنا',go:'فعّل',devid:'معرّف جهازك',copy:'نسخ',copied:'اتنسخ',wa:'إرسال على واتساب',pay:'حوّل السعر على فودافون كاش',then:'وبعدها ابعت معرّف جهازك على واتساب وهيجيلك كود التفعيل.',bad:'الكود غلط أو مش بتاعك',chk:'الكود ناقص أو فيه حرف غلط',ok:'اتفعّلت! تقدر تحمّلها دلوقتي',nokey:'اللعبة محتاجة تفعيل الأول',hash:'الملف تالف (SHA-256 مش متطابق)',fail:'فشل التحميل. جرّب تاني',verify:'بنتحقق من الملف…',dling:'بنحمّل…',inst:'افتح الملف من التحميلات واضغط تثبيت',cancel:'إلغاء',lang:'اللغة',theme:'الثيم',dark:'داكن',light:'فاتح',auto:'تلقائي',about:'عن التطبيق',priv:'الخصوصية',privT:'مفيش تحليلات ولا تتبع ولا بيانات شخصية. مفاتيح التفعيل بتتخزن على جهازك بس.',chkU:'تحديث الكتالوج',storeU:'فيه إصدار جديد من المتجر',inApp:'تثبيت المتجر كتطبيق',demo:'نسخة تجريبية: ارفع games.json جنب الملف ده',desc:'الوصف',ids:'المعرّف',feat:'مميزة',sort:'ترتيب',sdef:'الافتراضي',ssize:'الأصغر حجمًا',sprice:'الأقل سعرًا',cat:'التصنيف',prot:'محمية',now:'تثبيت الآن',play:'تشغيل',installed:'مثبتة',nt:'الإشعارات',nNew:'لعبة جديدة نزلت',nUpd:'تحديث متاح',nApp:'تحديث التطبيق',nEmpty:'مفيش إشعارات لسه',nMark:'تعليم الكل كمقروء',nClr:'مسح الكل',nOn:'تفعيل الإشعارات',nOnT:'هتوصلك لعبة جديدة أو تحديث أول ما ينزل، حتى والتطبيق مقفول.',nDone:'الإشعارات شغّالة',nDeny:'الإشعارات متقفلة من إعدادات المتصفح',nNo:'جهازك مش بيدعم الإشعارات',later:'لاحقًا',view:'عرض',uT:'في تحديث جديد للتطبيق',uB:'حدّث دلوقتي عشان تاخد آخر المميزات والإصلاحات.',uGo:'تحديث الآن',uBusy:'جاري تنزيل التحديث…',uMust:'التحديث ده إجباري عشان تكمّل.',rights:'جميع الحقوق محفوظة',gone:'اللعبة مش متثبتة على جهازك. ثبّتها تاني',cats:{racing:'سباقات',strategy:'استراتيجية',arcade:'أركيد',adventure:'مغامرات',action:'أكشن',puzzle:'ألغاز',sports:'رياضة',rpg:'أدوار'}},
+en:{home:'Home',lib:'Library',act:'Activate',set:'Settings',search:'Search games…',all:'All',free:'Free',egp:'EGP',get:'Install',buy:'Buy',upd:'Update',again:'Download again',actv:'Activate',dl:'Download game',size:'Size',ver:'Version',chg:"What's new",empty:'No games here',emptyLib:'Your library is empty. Download a game and it shows up here.',off:'Offline – showing the last saved catalog',err:"Can't load the catalog",sig:'Catalog signature is invalid. Loading stopped for safety.',retry:'Retry',code:'Activation code',paste:'Paste the code here',go:'Activate',devid:'Your device ID',copy:'Copy',copied:'Copied',wa:'Send on WhatsApp',pay:'Send the price via Vodafone Cash',then:'Then send your device ID on WhatsApp to get your code.',bad:'Wrong code, or not for this device',chk:'Code is incomplete or has a typo',ok:'Activated! You can download it now',nokey:'Activate this game first',hash:'File is corrupted (SHA-256 mismatch)',fail:'Download failed. Try again',verify:'Verifying file…',dling:'Downloading…',inst:'Open the file from Downloads and tap Install',cancel:'Cancel',lang:'Language',theme:'Theme',dark:'Dark',light:'Light',auto:'Auto',about:'About',priv:'Privacy',privT:'No analytics, no tracking, no personal data. Activation keys stay on your device only.',chkU:'Refresh catalog',storeU:'A new store version is available',inApp:'Install store as app',demo:'Demo data: host games.json next to this file',desc:'Description',ids:'ID',feat:'Featured',sort:'Sort',sdef:'Default',ssize:'Smallest',sprice:'Lowest price',cat:'Category',prot:'Protected',now:'Install now',play:'Play',installed:'Installed',nt:'Notifications',nNew:'New game',nUpd:'Update available',nApp:'App update',nEmpty:'Nothing here yet',nMark:'Mark all as read',nClr:'Clear all',nOn:'Turn on notifications',nOnT:'Get a heads-up for new games and updates, even when the app is closed.',nDone:'Notifications are on',nDeny:'Notifications are blocked in browser settings',nNo:'This device does not support notifications',later:'Later',view:'View',uT:'A new app update is ready',uB:'Update now to get the latest features and fixes.',uGo:'Update now',uBusy:'Downloading the update…',uMust:'This update is required to continue.',rights:'All rights reserved',gone:'The game is not installed on this device. Install it again',cats:{}}};
 /* ===== utils ===== */
 const $=s=>document.querySelector(s);
 const sv=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
-const IC={star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.100l1.500-7L2 9.300l7-.800z"/></svg>',home:sv('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),lib:sv('<rect x="4" y="3" width="6" height="18" rx="1.5"/><rect x="13" y="3" width="6" height="18" rx="1.5"/>'),act:sv('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>'),set:sv('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),game:sv('<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="18" cy="13.5" r=".6"/>'),warn:sv('<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>'),search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')};
+const IC={bell:sv('<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/>'),star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.100l1.500-7L2 9.300l7-.800z"/></svg>',home:sv('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>'),lib:sv('<rect x="4" y="3" width="6" height="18" rx="1.5"/><rect x="13" y="3" width="6" height="18" rx="1.5"/>'),act:sv('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>'),set:sv('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>'),game:sv('<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="18" cy="13.5" r=".6"/>'),warn:sv('<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>'),search:sv('<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>')};
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LS={g(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const LS={g(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}if(k.startsWith('gm.'))mirror()}};
 const enc=s=>new TextEncoder().encode(s),dec=b=>new TextDecoder().decode(b);
 const b64u=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const unb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
@@ -144,13 +161,14 @@ const dbp=new Promise((res,rej)=>{const r=indexedDB.open('gameora',1);r.onupgrad
 const idb=async(m,k,v)=>{const d=await dbp;return new Promise((res,rej)=>{const o=d.transaction('k',m==='get'?'readonly':'readwrite').objectStore('k');const q=m==='get'?o.get(k):o.put(v,k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})};
 /* ===== state ===== */
 const pref=LS.g('gm.s',{});
-const S={lang:pref.lang||((navigator.language||'ar').startsWith('en')?'en':'ar'),theme:pref.theme||'auto',tab:'home',q:'',cat:'all',sort:'def',data:null,load:1,err:0,off:0,demo:0,sel:null,dl:null,dev:null};
+const S={lang:pref.lang||((navigator.language||'ar').startsWith('en')?'en':'ar'),theme:pref.theme||'auto',tab:'home',q:'',cat:'all',sort:'def',perm:window.Notification?Notification.permission:'denied',upd:0,updB:0,data:null,load:1,err:0,off:0,demo:0,sel:null,dl:null,dev:null};
 let LIB=LS.g('gm.lib',{});
+let NT=LS.g('gm.nt',[]);
 const t=k=>T[S.lang][k]||k;
 const L=o=>typeof o==='string'?o:(o&&(o[S.lang]||o.en||o.ar))||'';
 const toast=m=>{const e=$('#toast');e.textContent=m;e.className='o';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',2600)};
 /* ===== demo catalog (used only if games.json is missing) ===== */
-const DEMO={"schema": 1, "store": {"latestVersionCode": 1}, "games": [{"id": "nightcase", "title": {"ar": "قضية منتصف الليل", "en": "NightCase"}, "description": {"ar": "حقّق في قضية غامضة بالليل: فتّش، اسأل المارة، واقبض على الجاني.", "en": "Investigate a mystery by night: search, question passersby, catch the culprit."}, "category": "adventure", "versionName": "0.7.9", "versionCode": 26, "sizeBytes": 9630356, "priceEgp": 0, "icon": "nightcase-icon.png", "cover": "nightcase-cover.jpg", "apkUrl": "NightCase_v0.7.9_Public.apk", "sha256": "5c413249b50c55493d7771893757f216697de98d28d25a694f55dbe710fff400", "encrypted": false, "featured": true, "changelog": "v0.7.9", "screenshots": []}]};
+const DEMO={"schema": 1, "store": {"latestVersionCode": 2, "versionName": "1.1", "notes": {"ar": "إشعارات الألعاب والتحديثات ومركز إشعارات جديد.", "en": "Game and update notifications, plus a new notification center."}}, "games": [{"id": "nightcase", "title": {"ar": "قضية منتصف الليل", "en": "NightCase"}, "description": {"ar": "حقّق في قضية غامضة بالليل: فتّش، اسأل المارة، واقبض على الجاني.", "en": "Investigate a mystery by night: search, question passersby, catch the culprit."}, "category": "adventure", "versionName": "0.8.0", "versionCode": 27, "sizeBytes": 9630356, "priceEgp": 0, "icon": "nightcase-icon.png", "cover": "nightcase-cover.jpg", "apkUrl": "NightCase_v0.8.0_Public.apk", "sha256": "a4d1f4efbe1cb9fcf21cd3169edec80d4b02f169f8d405a21600751ace9e168e", "encrypted": false, "featured": true, "changelog": "v0.8.0: يفتح من المتجر بزرار تشغيل", "screenshots": [], "pkg": "com.nightcase.game", "launch": "nightcase://play"}]};
 /* ===== catalog ===== */
 async function verify(c){
   if(!CFG.edPub)return;
@@ -163,7 +181,7 @@ async function load(){
   S.load=1;S.err=0;render();
   try{const r=await fetch(CFG.catalog,{cache:'no-cache'});if(!r.ok)throw 0;const c=await r.json();await verify(c);S.data=c;S.off=0;S.demo=0;LS.s('gm.cat',c)}
   catch(e){if(e==='sig')S.err='sig';else{const c=LS.g('gm.cat',null);if(c){S.data=c;S.off=1}else{S.data=DEMO;S.demo=1}}}
-  S.load=0;render();
+  S.load=0;scan();render();
 }
 /* ===== device identity (P-256 in IndexedDB, private key non-extractable) ===== */
 async function device(){
@@ -212,19 +230,64 @@ async function download(g){
     if(g.sha256&&hex(await sha(await blob.arrayBuffer()))!==g.sha256.toLowerCase())throw 'hash';
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=g.id+'-'+g.versionName+'.apk';document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),60000);
-    LIB[g.id]={...LIB[g.id],vc:g.versionCode,at:Date.now()};LS.s('gm.lib',LIB);S.dl=null;toast(t('inst'));render();
+    LIB[g.id]={...LIB[g.id],vc:g.versionCode,ins:1,at:Date.now()};LS.s('gm.lib',LIB);S.dl=null;toast(t('inst'));render();
   }catch(e){S.dl=null;if(e.name!=='AbortError')toast(t(e==='nokey'||e==='hash'?e:'fail'));render()}
 }
+/* ===== notifications: in-app center + system notifications (service worker) ===== */
+function mirror(){try{caches.open('gameora-state').then(c=>c.put('/_s/page',new Response(JSON.stringify({lang:S.lang,appVer:CFG.appVer,known:LS.g('gm.known',[]),lib:Object.fromEntries(Object.entries(LIB).map(([k,v])=>[k,{vc:v.vc,ins:v.ins}]))}),{headers:{'content-type':'application/json'}})))}catch{}}
+const unread=()=>NT.filter(n=>!n.r).length,needUpd=()=>(S.data&&S.data.store&&S.data.store.latestVersionCode||0)>CFG.appVer,mustUpd=()=>needUpd()&&(S.data.store.minVersionCode||0)>CFG.appVer;
+function ntPush(o){const n={i:Date.now()+Math.random(),ts:Date.now(),r:0,...o};NT=[n,...NT].slice(0,50);LS.s('gm.nt',NT);return n}
+function scan(){
+  if(S.demo||!S.data)return;const gs=games(),k=LS.g('gm.known',null),fresh=[];
+  if(k)gs.filter(g=>!k.includes(g.id)).forEach(g=>fresh.push(ntPush({type:'new',gid:g.id})));
+  LS.s('gm.known',gs.map(g=>g.id));
+  gs.forEach(g=>{const l=LIB[g.id];if(l&&l.vc&&l.ins!==0&&l.vc<g.versionCode&&!NT.some(n=>n.type==='upd'&&n.gid===g.id&&n.vc===g.versionCode))fresh.push(ntPush({type:'upd',gid:g.id,vc:g.versionCode}))});
+  if(needUpd()){S.upd=1;const v=S.data.store.latestVersionCode;if(!NT.some(n=>n.type==='app'&&n.vc===v))fresh.push(ntPush({type:'app',vc:v}))}
+  if(fresh.length){const e=$('#hu');e.innerHTML=ntCard(fresh[0],1);e.className='o';clearTimeout(scan.t);scan.t=setTimeout(()=>e.className='',6000)}
+}
+const ago=ts=>{const s=(Date.now()-ts)/1000,r=new Intl.RelativeTimeFormat(S.lang,{numeric:'auto'});return s<3600?r.format(-Math.max(1,Math.round(s/60)),'minute'):s<86400?r.format(-Math.round(s/3600),'hour'):r.format(-Math.round(s/86400),'day')};
+function ntCard(n,hu){const g=games().find(x=>x.id===n.gid),ap=n.type==='app',
+  ti=n.type==='new'?t('nNew'):n.type==='upd'?t('nUpd'):t('nApp'),su=ap?t('uB'):esc(g?L(g.title):n.gid)+(n.type==='upd'&&g?' · v'+esc(g.versionName):''),
+  go=n.type==='new'?t('view'):n.type==='upd'?t('upd'):t('uGo');
+  return`<div class="nc ${n.type}${n.r?'':' un'}" data-a="${ap?'showupd':'nopen'}" data-n="${n.i}" data-id="${esc(n.gid||'')}" role="button" tabindex="0">${g?ico(g,'ico sm'):'<div class="ico sm" style="background:none"><img src="icon-192.png" alt=""></div>'}<div class="ci"><span class="nk">${ti}</span><b>${su}</b>${hu?'':`<small>${ago(n.ts)}</small>`}</div><span class="pr">${go}</span></div>`}
+const permCard=d=>`<div class="pc"><div style="display:flex;gap:14px;align-items:center"><div class="eic">${IC.bell}</div><div><b>${t('nOn')}</b><p class="mu">${t('nOnT')}</p></div></div><div class="row"><button class="btn" data-a="notif">${t('nOn')}</button>${d?`<button class="btn s" data-a="nd">${t('later')}</button>`:''}</div></div>`;
+const nbH=()=>S.perm==='default'&&!LS.g('gm.nd',0)?permCard(1):'';
+function ntV(){return`${S.perm==='default'?permCard(0):S.perm==='denied'?`<div class="off">${t('nDeny')}</div>`:''}${NT.length?`<div class="row" style="margin:0 0 14px"><button class="btn s" data-a="nread">${t('nMark')}</button><button class="btn s" data-a="nclr">${t('nClr')}</button></div><div class="nl">${NT.map(n=>ntCard(n)).join('')}</div>`:`<div class="empty"><div class="eic">${IC.bell}</div>${t('nEmpty')}</div>`}`}
+async function syncReg(){try{const r=await navigator.serviceWorker.ready;if(r.periodicSync)await r.periodicSync.register('gameora-check',{minInterval:6*36e5})}catch{}}
+async function notif(){
+  if(!window.Notification||!navigator.serviceWorker){toast(t('nNo'));return}
+  S.perm=await Notification.requestPermission();
+  if(S.perm==='granted'){mirror();await syncReg();const r=await navigator.serviceWorker.ready;r.active&&r.active.postMessage({type:'welcome'});toast(t('nDone'))}else if(S.perm==='denied')toast(t('nDeny'));
+  render()}
+/* ===== app self-update: refresh the cached shell, then reload into the new version ===== */
+const updH=()=>{const st=S.data.store||{},must=mustUpd();return`<div class="eic" style="width:96px;height:96px"><img class="logo" src="icon-192.png" alt="" style="width:72px;height:72px"></div><h2>${t('uT')}</h2><p class="mu">v${esc(st.versionName||st.latestVersionCode)} · ${esc(L(st.notes)||t('uB'))}</p>${must?`<p class="mu"><b>${t('uMust')}</b></p>`:''}${S.updB?`<div class="pg ind"><i></i></div><p class="mu">${t('uBusy')}</p>`:`<div class="row"><button class="btn" data-a="updapp">${t('uGo')}</button></div>${must?'':`<div class="row"><button class="btn s" data-a="later">${t('later')}</button></div>`}`}`};
+async function updateApp(){S.updB=1;render();
+  try{const sw=navigator.serviceWorker,reg=await sw.getRegistration();reg&&reg.update().catch(()=>{});
+    await new Promise(res=>{const f=e=>{if(e.data==='refreshed'){sw.removeEventListener('message',f);res()}};sw.addEventListener('message',f);sw.addEventListener('controllerchange',()=>res(),{once:true});sw.controller?sw.controller.postMessage('refresh'):res();setTimeout(res,8000)})}catch{}
+  location.reload()}
+function chkGo(){const h=location.hash,m=h.match(/^#game-(.+)$/);if(m)S.sel=decodeURIComponent(m[1]);else if(h==='#nt')S.tab='nt';else if(h==='#app-update')S.upd=1;else return;history.replaceState(null,'',location.pathname+location.search)}
+/* ===== launch installed game (custom-scheme deep link; fallback = back to the store with #missing-<id>) ===== */
+function play(g){
+  const m=String(g.launch||'').match(/^([a-z][a-z0-9+.-]*):\/\/(.*)$/i);if(!m||!g.pkg)return download(g);
+  const fb=encodeURIComponent(location.origin+location.pathname+'#missing-'+g.id);
+  location.href=`intent://${m[2]}#Intent;scheme=${m[1]};package=${g.pkg};S.browser_fallback_url=${fb};end`;
+}
+function chkHash(){const m=location.hash.match(/^#missing-(.+)$/);if(!m)return;const id=decodeURIComponent(m[1]);
+  history.replaceState(null,'',location.pathname+location.search);
+  if(LIB[id]){LIB[id].ins=0;LS.s('gm.lib',LIB)}S.sel=id;toast(t('gone'))}
 /* ===== views ===== */
 const games=()=>S.data?.games||[];
-const ico=(g,c='ico')=>g.icon?`<img class="${c}" loading="lazy" alt="" src="${esc(g.icon)}">`:`<div class="${c}" style="background:${grad(g.id)}">${esc(L(g.title).charAt(0))}</div>`;
+const ico=(g,c='ico')=>`<div class="${c}" style="background:${grad(g.id)}">${esc(L(g.title).charAt(0))}${g.icon?`<img loading="lazy" alt="" src="${esc(g.icon)}" onerror="this.remove()">`:''}</div>`;
+const pill=g=>{const l=LIB[g.id]||{};return l.vc&&l.ins!==0&&g.pkg?(l.vc<g.versionCode?`<span class="pr up">${t('upd')}</span>`:`<span class="pr in">${t('installed')}</span>`):price(g)};
 const price=g=>g.priceEgp>0?`<span class="pr">${g.priceEgp} ${t('egp')}</span>`:`<span class="pr f">${t('free')}</span>`;
 function act(g){const l=LIB[g.id]||{};
   if(g.priceEgp>0&&!l.act)return{k:'buy',l:`${t('buy')} · ${g.priceEgp} ${t('egp')}`,c:'h'};
-  if(l.vc&&l.vc<g.versionCode)return{k:'dl',l:t('upd'),c:'g'};
-  if(l.vc)return{k:'dl',l:t('again'),c:'s'};
+  const ins=l.vc&&l.ins!==0;
+  if(ins&&l.vc<g.versionCode)return{k:'dl',l:t('upd'),c:'g'};
+  if(ins&&g.pkg)return{k:'play',l:t('play'),c:'g'};
+  if(ins)return{k:'dl',l:t('again'),c:'s'};
   return{k:'dl',l:t('get'),c:''}}
-const card=g=>`<div class="card" style="--h:${hue(g.id)}" tabindex="0" role="button" data-a="open" data-id="${esc(g.id)}">${ico(g)}<div class="ci"><b>${esc(L(g.title))}</b><small>${esc(g.category||'')} · ${fmt(g.sizeBytes||0)}</small>${g.rating?`<span class="rt">${g.rating}${IC.star}</span>`:''}</div>${price(g)}</div>`;
+const card=g=>`<div class="card" style="--h:${hue(g.id)}" tabindex="0" role="button" data-a="open" data-id="${esc(g.id)}">${ico(g)}<div class="ci"><b>${esc(L(g.title))}</b><small>${esc(g.category||'')} · ${fmt(g.sizeBytes||0)}</small>${g.rating?`<span class="rt">${g.rating}${IC.star}</span>`:''}</div>${pill(g)}</div>`;
 function listH(){
   const q=S.q.trim().toLowerCase(),a=games().filter(g=>(S.cat==='all'||g.category===S.cat)&&(!q||(L(g.title)+' '+(g.title?.en||'')+' '+(g.title?.ar||'')).toLowerCase().includes(q)));
   if(S.sort==='size')a.sort((x,y)=>(x.sizeBytes||0)-(y.sizeBytes||0));else if(S.sort==='price')a.sort((x,y)=>(x.priceEgp||0)-(y.priceEgp||0));return a.length?`<div class="grid">${a.map(card).join('')}</div>`:`<div class="empty"><div class="eic">${IC.game}</div>${t('empty')}</div>`}
@@ -232,23 +295,24 @@ function homeV(){
   if(S.load)return`<div class="grid">${'<div class="sk"></div>'.repeat(6)}</div>`;
   if(S.err)return`<div class="empty"><div class="eic">${IC.warn}</div>${t(S.err==='sig'?'sig':'err')}<div class="row"><button class="btn" data-a="reload">${t('retry')}</button></div></div>`;
   const f=games().filter(g=>g.featured),cats=['all',...new Set(games().map(g=>g.category).filter(Boolean))];
-  return`${S.off?`<div class="off">${t('off')}</div>`:''}${S.demo?`<div class="off">${t('demo')}</div>`:''}
-  ${S.data.store?.latestVersionCode>CFG.appVer?`<div class="off">${t('storeU')}</div>`:''}
-  ${f.length?`<h2 class="sec">${t('feat')}</h2><div class="ban">${f.map(g=>`<div class="bn" style="background:${grad(g.id)}" data-a="open" data-id="${esc(g.id)}"><div class="bi">${g.cover?`<img src="${esc(g.cover)}" alt="">`:ico(g,'ico hi')}</div><div class="bt"><b>${esc(L(g.title))}</b><span class="d">${esc(L(g.description)).slice(0,70)}</span><span class="k">${esc(g.category||'')}</span><span class="go">${t('now')}</span></div></div>`).join('')}</div>`:''}
+  return`${nbH()}${S.off?`<div class="off">${t('off')}</div>`:''}${S.demo?`<div class="off">${t('demo')}</div>`:''}
+  ${S.data.store?.latestVersionCode>CFG.appVer?`<div class="off" data-a="showupd" style="cursor:pointer">${t('storeU')}</div>`:''}
+  ${f.length?`<h2 class="sec">${t('feat')}</h2><div class="ban">${f.map(g=>`<div class="bn" style="background:${grad(g.id)}" data-a="open" data-id="${esc(g.id)}"><div class="bi">${ico(g,'ico hi')}${g.cover?`<img class="cv" src="${esc(g.cover)}" alt="" onerror="this.remove()">`:''}</div><div class="bt"><b>${esc(L(g.title))}</b><span class="d">${esc(L(g.description)).slice(0,70)}</span><span class="k">${esc(g.category||'')}</span><span class="go">${({play:t('play'),dl:LIB[g.id]&&LIB[g.id].vc&&LIB[g.id].ins!==0?t('upd'):t('now')})[act(g).k]||t('now')}</span></div></div>`).join('')}</div>`:''}
   <div class="sr">${IC.search}<input id="q" type="search" placeholder="${t('search')}" value="${esc(S.q)}" aria-label="${t('search')}"></div>
   <div class="chips">${cats.map(c=>`<button class="chip${S.cat===c?' on':''}" data-a="cat" data-id="${esc(c)}">${c==='all'?t('all'):esc(cn(c))}</button>`).join('')}</div>
   <div class="seg" role="group" aria-label="${t('sort')}">${['def','size','price'].map(x=>`<button class="${S.sort===x?'on':''}" data-a="sort" data-id="${x}">${t('s'+x)}</button>`).join('')}</div>
   <div id="list">${listH()}</div>`}
 function libV(){const a=games().filter(g=>LIB[g.id]&&(LIB[g.id].vc||LIB[g.id].act));
-  return a.length?`<div class="grid">${a.map(g=>{const l=LIB[g.id],u=l.vc&&l.vc<g.versionCode;return`<div class="card" tabindex="0" role="button" data-a="open" data-id="${esc(g.id)}">${ico(g)}<div class="ci"><b>${esc(L(g.title))}</b><small>v${esc(g.versionName)}</small>${u?`<span class="pr">${t('upd')}</span>`:''}</div></div>`}).join('')}</div>`:`<div class="empty"><div class="eic">${IC.lib}</div>${t('emptyLib')}</div>`}
+  return a.length?`<div class="grid">${a.map(g=>{const l=LIB[g.id],u=l.vc&&l.ins!==0&&l.vc<g.versionCode;return`<div class="card" tabindex="0" role="button" data-a="open" data-id="${esc(g.id)}">${ico(g)}<div class="ci"><b>${esc(L(g.title))}</b><small>v${esc(g.versionName)}</small>${u?`<span class="pr">${t('upd')}</span>`:''}</div></div>`}).join('')}</div>`:`<div class="empty"><div class="eic">${IC.lib}</div>${t('emptyLib')}</div>`}
 function actV(){const d=S.dev;
   return`<div class="box"><h3>${t('devid')}</h3><div class="fp">${d?esc(d.fp):'…'}</div><div class="mono">${d?esc(d.id):''}</div><div class="row"><button class="btn s" data-a="copyid">${t('copy')}</button></div></div>
   <div class="box"><h3>${t('code')}</h3><textarea id="code" placeholder="${t('paste')}" aria-label="${t('code')}"></textarea><div class="row"><button class="btn" data-a="redeem">${t('go')}</button></div></div>`}
 function setV(){const th=S.theme;
   return`<div class="box"><h3>${t('lang')}</h3><div class="row"><button class="btn${S.lang==='ar'?'':' s'}" data-a="lang" data-id="ar">العربية</button><button class="btn${S.lang==='en'?'':' s'}" data-a="lang" data-id="en">English</button></div></div>
   <div class="box"><h3>${t('theme')}</h3><div class="row">${['auto','light','dark'].map(x=>`<button class="btn${th===x?'':' s'}" data-a="theme" data-id="${x}">${t(x)}</button>`).join('')}</div></div>
+  <div class="box"><h3>${t('nt')}</h3><p class="mu">${S.perm==='granted'?t('nDone'):S.perm==='denied'?t('nDeny'):t('nOnT')}</p>${S.perm==='default'?`<div class="row"><button class="btn" data-a="notif">${t('nOn')}</button></div>`:''}</div>
   <div class="box"><h3>${t('priv')}</h3><p class="mu">${t('privT')}</p></div>
-  <div class="box"><h3>${t('about')}</h3><p class="mu">Gameora · v${CFG.appVer} · ${S.data?.store?.latestVersionCode?'catalog v'+S.data.store.latestVersionCode:''}</p><div class="row"><button class="btn s" data-a="reload">${t('chkU')}</button></div>${window.__ip?`<div class="row"><button class="btn" data-a="pwa">${t('inApp')}</button></div>`:''}</div>`}
+  <div class="box"><h3>${t('about')}</h3><p class="mu">Gameora · v${CFG.appVer} · ${S.data?.store?.latestVersionCode?'catalog v'+S.data.store.latestVersionCode:''}</p><p class="mu" style="margin-top:8px">© 2026 Abdo Mohamed Atia. ${t('rights')}</p><div class="row"><button class="btn s" data-a="reload">${t('chkU')}</button></div>${window.__ip?`<div class="row"><button class="btn" data-a="pwa">${t('inApp')}</button></div>`:''}</div>`}
 function sheetH(g){
   const s=act(g),dl=S.dl&&S.dl.id===g.id,msg=`${S.lang==='ar'?'أنا عايز أشتري لعبة':'I want to buy the game'}: ${L(g.title)} ${S.lang==='ar'?'بسعر':'for'} ${g.priceEgp} ${t('egp')}. ${S.lang==='ar'?'معرّف جهازي':'My device ID'}: ${S.dev?S.dev.id:''}. ${S.lang==='ar'?'هبعت سكرين شوت التحويل.':'I will send the transfer screenshot.'}`;
   return`<div style="display:flex;gap:14px;align-items:center">${ico(g,'ico lg')}<div><h2>${esc(L(g.title))}</h2><div>${price(g)}</div></div></div>
@@ -258,17 +322,19 @@ function sheetH(g){
   ${g.changelog?`<p class="mu" style="margin-top:10px"><b>${t('chg')}:</b> ${esc(g.changelog)}</p>`:''}
   ${dl?`<div class="pg"><i id="pb" style="width:${S.dl.p*100}%"></i></div><p class="mu" id="pm" style="margin-top:6px">${esc(S.dl.m)}</p><div class="row"><button class="btn s" data-a="cancel">${t('cancel')}</button></div>`
   :s.k==='buy'?`<div class="box" style="margin-top:14px"><b>${t('pay')}</b><div class="fp" style="font-size:20px">${CFG.vc}</div><p class="mu">${t('then')}</p></div><div class="row"><a class="btn g" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg)}">${t('wa')}</a></div><div class="row"><button class="btn s" data-a="goact">${t('actv')}</button></div>`
-  :`<div class="row"><button class="btn ${s.c}" data-a="get" data-id="${esc(g.id)}">${s.l}</button></div>`}`}
+  :`<div class="row"><button class="btn ${s.c}" data-a="${s.k==='play'?'play':'get'}" data-id="${esc(g.id)}">${s.l}</button></div>`}`}
 /* ===== render ===== */
 function paint(prog){const g=games().find(x=>x.id===S.sel);if(!g)return;
   if(prog&&S.dl){const b=$('#pb');if(b){b.style.width=S.dl.p*100+'%';return}}
   $('#sheet').innerHTML=sheetH(g)}
 function render(){
   const r=document.documentElement,dk=S.theme==='dark'||(S.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
-  r.lang=S.lang;r.dir=S.lang==='ar'?'rtl':'ltr';r.dataset.t=dk?'dark':'light';
-  $('#v').innerHTML=({home:homeV,lib:libV,act:actV,set:setV})[S.tab]();
-  const up=games().filter(g=>LIB[g.id]&&LIB[g.id].vc&&LIB[g.id].vc<g.versionCode).length;$('#nav').innerHTML=['home','lib','act','set'].map(k=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-id="${k}" aria-label="${t(k)}"><i>${IC[k]}${k==='lib'&&up?`<em class="bd">${up}</em>`:''}</i>${t(k)}</button>`).join('');
-  const g=games().find(x=>x.id===S.sel);$('#sheetbg').style.display=g?'block':'none';$('#sheet').classList.toggle('o',!!g);if(g)paint();
+  S.perm=window.Notification?Notification.permission:'denied';r.lang=S.lang;r.dir=S.lang==='ar'?'rtl':'ltr';r.dataset.t=dk?'dark':'light';
+  $('#v').innerHTML=({home:homeV,lib:libV,act:actV,set:setV,nt:ntV})[S.tab]();
+  const up=games().filter(g=>LIB[g.id]&&LIB[g.id].vc&&LIB[g.id].ins!==0&&LIB[g.id].vc<g.versionCode).length;$('#nav').innerHTML=['home','lib','act','set'].map(k=>`<button class="${S.tab===k?'on':''}" data-a="tab" data-id="${k}" aria-label="${t(k)}"><i>${IC[k]}${k==='lib'&&up?`<em class="bd">${up}</em>`:''}</i>${t(k)}</button>`).join('');
+  $('.bell').innerHTML=IC.bell+(unread()?`<em class="bd">${unread()}</em>`:'');$('#cp').innerHTML=`© 2026 Abdo Mohamed Atia · ${t('rights')}`;
+  const g=games().find(x=>x.id===S.sel),u=S.upd&&needUpd(),sh=$('#sheet');$('#sheetbg').style.display=g||u?'block':'none';sh.classList.toggle('o',!!(g||u));sh.classList.toggle('ud',!!u);
+  if(u)sh.innerHTML=updH();else if(g)paint();
 }
 /* ===== events ===== */
 document.addEventListener('click',async e=>{
@@ -277,12 +343,21 @@ document.addEventListener('click',async e=>{
   else if(a==='cat'){S.cat=id;render()}
   else if(a==='sort'){S.sort=id;render()}
   else if(a==='open'){await device();S.sel=id;render()}
-  else if(a==='close'){S.sel=null;render()}
+  else if(a==='close'){S.sel=null;if(!mustUpd())S.upd=0;render()}
   else if(a==='reload')load();
   else if(a==='lang'){S.lang=id;LS.s('gm.s',{lang:S.lang,theme:S.theme});render()}
   else if(a==='theme'){S.theme=id;LS.s('gm.s',{lang:S.lang,theme:S.theme});render()}
   else if(a==='goact'){S.sel=null;S.tab='act';await device();render()}
   else if(a==='get'&&g)download(g);
+  else if(a==='play'&&g)play(g);
+  else if(a==='notif')notif();
+  else if(a==='nd'){LS.s('gm.nd',1);render()}
+  else if(a==='nread'){NT.forEach(n=>n.r=1);LS.s('gm.nt',NT);render()}
+  else if(a==='nclr'){NT=[];LS.s('gm.nt',NT);render()}
+  else if(a==='nopen'){const n=NT.find(x=>String(x.i)===el.dataset.n);if(n){n.r=1;LS.s('gm.nt',NT)}$('#hu').className='';if(id){await device();S.sel=id}render()}
+  else if(a==='showupd'){S.upd=1;$('#hu').className='';render()}
+  else if(a==='later'){S.upd=0;render()}
+  else if(a==='updapp')updateApp();
   else if(a==='cancel')ctl&&ctl.abort();
   else if(a==='copyid'){try{await navigator.clipboard.writeText(S.dev.id);toast(t('copied'))}catch{}}
   else if(a==='pwa'&&window.__ip){window.__ip.prompt();window.__ip=null;render()}
@@ -293,7 +368,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__ip=e});
 matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',()=>S.theme==='auto'&&render());
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-device().catch(()=>{});load();
+navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.type==='open'){if(d.id)S.sel=d.id;else S.upd=1;render()}});
+chkGo();chkHash();device().catch(()=>{});if(S.perm==='granted')syncReg();load();
 </script>
 </body>
 </html>
