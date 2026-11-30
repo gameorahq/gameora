@@ -1,4 +1,4 @@
-const V='gameora-v9',ST='gameora-state',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','badge-96.png'];
+const V='gameora-v10',ST='gameora-state',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','badge-96.png'];
 const rj=async k=>{try{const r=await(await caches.open(ST)).match(k);return r?r.json():null}catch{return null}};
 const wj=async(k,v)=>(await caches.open(ST)).put(k,new Response(JSON.stringify(v),{headers:{'content-type':'application/json'}}));
 const put=(q,r)=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(q,c))}return r};
@@ -11,27 +11,38 @@ self.addEventListener('fetch',e=>{
   if(e.request.mode==='navigate'){ // open instantly from cache, refresh the cache in the background
     const n=fetch('index.html',{cache:'no-cache'}).then(r=>put('index.html',r)).catch(()=>null);e.waitUntil(n);
     e.respondWith(caches.match('index.html').then(m=>m||n.then(r=>r||caches.match('./'))));return}
-  if(u.pathname.endsWith('games.json')){e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>put(e.request,r)).catch(()=>caches.match(e.request)));return}
+  // catalog: always live from the network (cache-busting ?t= is ignored for storage), cached copy only when offline
+  if(u.pathname.endsWith('games.json')){e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>put('games.json',r)).catch(()=>caches.match('games.json')));return}
   e.respondWith(caches.match(e.request).then(m=>m||fetch(e.request).then(r=>put(e.request,r))));
 });
 /* ---- notifications ---- */
-const X={ar:{new:'لعبة جديدة',upd:'تحديث متاح',app:'تحديث للتطبيق',updB:v=>`الإصدار ${v} جاهز. اضغط للتحديث.`,appB:'حدّث التطبيق عشان تاخد آخر المميزات والإصلاحات.',aNew:'عرض اللعبة',aUpd:'تحديث الآن',w:'تم تفعيل الإشعارات',wB:'هنبلّغك أول ما تنزل لعبة جديدة أو تحديث.'},
- en:{new:'New game',upd:'Update available',app:'App update',updB:v=>`Version ${v} is ready. Tap to update.`,appB:'Update the app to get the latest features and fixes.',aNew:'View game',aUpd:'Update now',w:'Notifications are on',wB:"We'll let you know when a new game or update lands."}};
-const nf=(pg,o)=>self.registration.showNotification(o.title,{badge:'badge-96.png',icon:'icon-192.png',lang:pg.lang,dir:pg.lang==='en'?'ltr':'rtl',vibrate:[70,40,70],timestamp:Date.now(),...o});
+const X={ar:{new:'لعبة جديدة نزلت',updT:n=>`${n} محتاجة تحديث`,updB:v=>`الإصدار ${v} جاهز. اضغط للتحديث.`,rbT:n=>`${n}: رجوع لإصدار أقدم`,rbB:v=>`الإصدار المتاح دلوقتي ${v}.`,app:'Gameora محتاج تحديث',appB:'حدّث التطبيق عشان تاخد آخر المميزات والإصلاحات.',aNew:'عرض اللعبة',aUpd:'تحديث الآن',aRb:'التفاصيل'},
+  en:{new:'New game',updT:n=>`${n} needs an update`,updB:v=>`Version ${v} is ready. Tap to update.`,rbT:n=>`${n}: rolled back`,rbB:v=>`The available version is now ${v}.`,app:'Gameora needs an update',appB:'Update the app to get the latest features and fixes.',aNew:'View game',aUpd:'Update now',aRb:'Details'}};
 const Lx=(o,l)=>typeof o==='string'?o:(o&&(o[l]||o.en||o.ar))||'';
+const nf=(l,o)=>self.registration.showNotification(o.title,{badge:'badge-96.png',icon:'icon-192.png',lang:l,dir:l==='en'?'ltr':'rtl',vibrate:[80,40,80],timestamp:Date.now(),renotify:true,...o});
+function build(it,l){const x=X[l],g=it.g||{},nm=Lx(g.title,l),b={icon:g.icon||'icon-192.png',image:g.cover||undefined,tag:it.k+':'+g.id,data:{id:g.id,k:it.k}};
+  if(it.k==='new')return{...b,title:`${x.new}: ${nm}`,body:Lx(g.description,l),actions:[{action:'open',title:x.aNew}]};
+  if(it.k==='upd')return{...b,title:x.updT(nm),body:x.updB(g.versionName),actions:[{action:'open',title:x.aUpd}]};
+  if(it.k==='rb')return{...b,title:x.rbT(nm),body:x.rbB(g.versionName),actions:[{action:'open',title:x.aRb}]};
+  return{title:x.app,body:Lx(it.st&&it.st.notes,l)||x.appB,tag:'app',data:{app:1,k:'app'},actions:[{action:'open',title:x.aUpd}]}}
+const key=it=>it.k==='app'?'app:'+it.st.latestVersionCode:it.k==='new'?'new:'+it.g.id:`${it.k}:${it.g.id}:${it.g.versionCode}`;
+const show=(items,l)=>Promise.all(items.map(it=>nf(l,build(it,l))));
+/* background check (periodic sync / push): new game, update, rollback, app update. Keys are pruned when a state goes away, so re-publishing notifies again */
 async function check(){
-  const pg=await rj('/_s/page');if(!pg)return;const sw=(await rj('/_s/sw'))||{n:{}},l=pg.lang==='en'?'en':'ar',x=X[l];let cat;
+  const pg=await rj('/_s/page');if(!pg)return;const sw=(await rj('/_s/sw'))||{n:{}},l=pg.lang==='en'?'en':'ar';let cat;
   try{cat=await(await fetch('games.json',{cache:'no-store'})).json()}catch{return}
-  const known=new Set(pg.known||[]),out=[];
-  for(const g of cat.games||[]){const lb=(pg.lib||{})[g.id],name=Lx(g.title,l),base={icon:g.icon||'icon-192.png',image:g.cover||undefined,tag:g.id,data:{id:g.id}};
-    if(!known.has(g.id)&&!sw.n['new:'+g.id]){sw.n['new:'+g.id]=1;out.push(nf(pg,{...base,title:`${x.new} · ${name}`,body:Lx(g.description,l),actions:[{action:'open',title:x.aNew}]}))}
-    else if(lb&&lb.vc&&lb.ins!==0&&lb.vc<g.versionCode&&!sw.n[`upd:${g.id}:${g.versionCode}`]){sw.n[`upd:${g.id}:${g.versionCode}`]=1;out.push(nf(pg,{...base,title:`${x.upd} · ${name}`,body:x.updB(g.versionName),actions:[{action:'open',title:x.aUpd}]}))}}
-  const st=cat.store||{};
-  if(st.latestVersionCode>pg.appVer&&!sw.n['app:'+st.latestVersionCode]){sw.n['app:'+st.latestVersionCode]=1;out.push(nf(pg,{title:x.app,body:Lx(st.notes,l)||x.appB,tag:'app',data:{app:1},actions:[{action:'open',title:x.aUpd}]}))}
-  await Promise.all(out);await wj('/_s/sw',sw)}
+  const known=new Set(pg.known||[]),cur=[];
+  for(const g of cat.games||[]){const lb=(pg.lib||{})[g.id];let k=null;
+    if(!known.has(g.id))k='new';else if(lb&&lb.vc&&lb.ins!==0&&lb.vc!==g.versionCode)k=lb.vc<g.versionCode?'upd':'rb';
+    if(k)cur.push({k,g})}
+  const st=cat.store||{};if(st.latestVersionCode&&st.latestVersionCode!==pg.appVer)cur.push({k:'app',st});
+  const out=cur.filter(it=>!sw.n[key(it)]);sw.n=Object.fromEntries(cur.map(it=>[key(it),1]));
+  await show(out,l);await wj('/_s/sw',sw)}
 self.addEventListener('periodicsync',e=>{if(e.tag==='gameora-check')e.waitUntil(check())});
+self.addEventListener('push',e=>e.waitUntil((async()=>{let d={};try{d=e.data?e.data.json():{}}catch{}
+  if(d.items)return show(d.items,d.l==='en'?'en':'ar');return check()})()));
 self.addEventListener('message',e=>{const d=e.data;
   if(d==='refresh')e.waitUntil(warm().then(()=>e.source&&e.source.postMessage('refreshed')));
-  else if(d&&d.type==='welcome')e.waitUntil(rj('/_s/page').then(pg=>{pg=pg||{lang:'ar'};const x=X[pg.lang==='en'?'en':'ar'];return nf(pg,{title:x.w,body:x.wB,tag:'welcome'})}))});
+  else if(d&&d.type==='sys')e.waitUntil((async()=>{const sw=(await rj('/_s/sw'))||{n:{}};d.items.forEach(it=>sw.n[key(it)]=1);await wj('/_s/sw',sw);await show(d.items,d.l==='en'?'en':'ar')})())});
 self.addEventListener('notificationclick',e=>{e.notification.close();const d=e.notification.data||{},url='./'+(d.id?'#game-'+d.id:d.app?'#app-update':'#nt');
-  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{const c=cs[0];if(c){c.focus();c.postMessage({type:'open',id:d.id});return}return clients.openWindow(url)}))});
+  e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{const c=cs.find(w=>'focus' in w);if(c){c.postMessage({type:'open',id:d.id,app:d.app});return c.focus()}return clients.openWindow(url)}))});
